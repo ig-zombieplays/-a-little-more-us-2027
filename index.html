@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b20">
+  <title>A Little More Us — 2027</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="stars" aria-hidden="true"></div>
+  <main>
+    <section id="login" class="screen active">
+      <div class="glass login-card">
+        <p class="eyebrow">A LITTLE WORLD MADE FOR TWO</p>
+        <h1>A Little More Us</h1>
+        <p class="muted">Somewhere beneath the same sky...</p>
+        <label>Email<input id="email" type="email" autocomplete="username" placeholder="Enter your shared login email"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Your secret password"></label>
+        <button id="loginBtn" class="primary">Enter our little world</button>
+        <p id="loginError" class="error" role="alert"></p>
+        <p class="tiny">A small universe, just for you.</p>
+      </div>
+    </section>
+
+    <section id="intro" class="screen">
+      <div class="sky-scene">
+        <div class="moon"></div><div class="milky"></div>
+        <div class="shooting"></div><div class="shooting s2"></div>
+        <div class="hill"></div>
+        <div class="couple"><div class="boy"></div><div class="girl"></div></div>
+      </div>
+      <div class="intro-copy">
+        <p class="eyebrow">31 DECEMBER · 2026</p>
+        <h1>Somewhere beneath the same sky...</h1>
+        <p>Even miles apart, we're looking at the same stars.</p>
+        <button id="startBtn" class="primary">Light up our sky</button>
+      </div>
+    </section>
+
+    <section id="fireworks" class="screen">
+      <div class="glass content-card">
+        <p class="eyebrow">A LITTLE MAGIC, JUST FOR YOU</p>
+        <h1>Ready, Aarvu?</h1>
+        <p>Swipe up, or tap the button, to send a little light into the new year.</p>
+        <button id="launchBtn" class="primary">✦ Launch the skyshot ✦</button>
+        <div id="burst" class="burst" aria-live="polite"></div>
+        <h2 id="newYearText" class="reveal">HAPPY NEW YEAR<br><span>AARVU</span></h2>
+        <p id="voicePrompt" class="hidden">A message from Amit, made with love.</p>
+        <audio id="greetingAudio" controls class="hidden"></audio>
+        <button id="gardenBtn" class="secondary hidden">Continue into our little garden</button>
+      </div>
+    </section>
+
+    <section id="garden" class="screen">
+      <div class="glass content-card">
+        <p class="eyebrow">OUR LITTLE GARDEN</p>
+        <h1>Stay a little?</h1>
+        <p>Tap the stars, open the gift, and give the little cat some attention.</p>
+        <div class="garden-grid">
+          <button class="garden-item" data-note="If I could choose a place to be tonight, it would be beside you.">✦<small>Star note</small></button>
+          <button class="garden-item" id="gift">🎁<small>A little gift</small></button>
+          <button class="garden-item" id="cat">🐈‍⬛<small>Pet the cat</small></button>
+          <button class="garden-item" id="balloon">🎈<small>Pop a balloon</small></button>
+        </div>
+        <p id="gardenMessage" class="note" aria-live="polite">The stars are keeping a secret for you.</p>
+        <div class="cake">
+          <div class="cake-top">HAPPY NEW YEAR 2027</div>
+          <div class="cake-body">♡</div>
+        </div>
+        <button id="cutCake" class="primary">Cut our New Year cake</button>
+        <button id="resolutionsBtn" class="secondary">Make three little promises</button>
+      </div>
+    </section>
+
+    <section id="resolutions" class="screen">
+      <div class="glass content-card">
+        <p class="eyebrow">A FRESH PAGE</p><h1>Three little promises</h1>
+        <p>Write whatever feels true. You can leave any one blank.</p>
+        <label>A promise to yourself<textarea id="selfPromise" rows="2" placeholder="This year, I promise myself..."></textarea></label>
+        <label>A promise to us<textarea id="usPromise" rows="2" placeholder="For our little world..."></textarea></label>
+        <label>A promise to Amit<textarea id="amitPromise" rows="2" placeholder="Something I want him to know..."></textarea></label>
+        <button id="savePromises" class="primary">Save my promises</button>
+        <p id="saveStatus" class="tiny"></p>
+        <button id="sorryBtn" class="secondary">I'm really sorry, babe</button>
+      </div>
+    </section>
+
+    <section id="sorry" class="screen">
+      <div class="glass content-card">
+        <p class="eyebrow">ONE LAST THING</p><h1>I'm really sorry, babe.</h1>
+        <p class="apology">I'm really sorry for being unavailable tonight. I know we're already so far apart, and I couldn't be there to wish you on a call or video call because of this family trip.</p>
+        <p>Distance shouldn't make a special moment feel any less special. I hope this little world reminds you how much you mean to me.</p>
+        <video id="apologyVideo" controls playsinline class="video-placeholder"></video>
+        <p class="tiny">Your personal video will appear here when you add it.</p>
+        <h2>Here's to another year of us.</h2>
+      </div>
+    </section>
+  </main>
+  <button id="soundToggle" class="sound-toggle" aria-label="Toggle sound">Sound: off</button>
+  <script src="app.js"></script>
+</body>
+</html>
