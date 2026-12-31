@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b20">
+  <title>A Little More Us — 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="nebula nebula-one"></div><div class="nebula nebula-two"></div>
+    <div class="stars" id="stars"></div><div class="shooting-star"></div>
+  </div>
+  <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">♫ <span>Sound off</span></button>
+  <main>
+    <section class="screen active" id="loginScreen">
+      <div class="login-card glass">
+        <div class="tiny-star">✦</div>
+        <p class="eyebrow">A LITTLE CORNER OF THE UNIVERSE</p>
+        <h1>Just for <em>you.</em></h1>
+        <p class="muted">A small surprise, made with a very full heart.</p>
+        <form id="loginForm">
+          <label for="email">Our little key</label>
+          <input id="email" type="email" autocomplete="username" placeholder="Email address" required>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+          <button class="primary" type="submit">Open your surprise <span>↗</span></button>
+          <p class="status" id="loginStatus" role="status"></p>
+        </form>
+        <div class="card-foot">Only you know the way in <span>♡</span></div>
+      </div>
+    </section>
+
+    <section class="screen sky-screen" id="introScreen">
+      <div class="intro-copy" id="introCopy">
+        <p class="eyebrow">A LITTLE MORE US · 2027</p>
+        <h1>Somewhere beneath<br>the <em>same sky...</em></h1>
+        <p class="subline">two hearts found a reason to look up.</p>
+        <button class="text-button" id="revealBtn">Look up with me <span>↓</span></button>
+      </div>
+      <div class="landscape">
+        <div class="moon"></div><div class="distant-hills"></div>
+        <div class="hill"></div>
+        <div class="couple" aria-label="A couple sitting together under the stars">
+          <div class="person boy"><i class="head"></i><i class="body"></i></div>
+          <div class="person girl"><i class="head"></i><i class="body"></i><i class="hair"></i></div>
+          <div class="joined"></div>
+        </div>
+        <div class="constellation constellation-a">✧ · ✦ · ✧</div>
+        <div class="constellation constellation-b">✦ · ✧ · ✦</div>
+      </div>
+      <div class="bottom-hint">A moment, just for us <span>✦</span></div>
+    </section>
+
+    <section class="screen fireworks-screen" id="fireworksScreen">
+      <div class="firework-field" id="fireworkField"></div>
+      <div class="center-message">
+        <p class="eyebrow">A NEW CHAPTER BEGINS</p>
+        <h1 id="newYearText">Happy New Year,<br><em>Aarvu.</em></h1>
+        <p>May this year be gentle with your heart<br>and generous with our little moments.</p>
+      </div>
+      <button class="launch-button" id="launchBtn"><span class="spark">✦</span> Light our sky</button>
+      <button class="next-button hidden" id="toGardenBtn">Come, there's more <span>→</span></button>
+    </section>
+
+    <section class="screen garden-screen" id="gardenScreen">
+      <div class="garden-heading">
+        <p class="eyebrow">A PLACE MADE OF LITTLE THINGS</p>
+        <h1>Our little <em>universe.</em></h1>
+        <p>Tap around. I left a few pieces of my heart here.</p>
+      </div>
+      <div class="garden">
+        <div class="garden-glow"></div>
+        <div class="garden-path"></div>
+        <div class="garden-tree tree-left">✿</div><div class="garden-tree tree-right">✿</div>
+        <button class="garden-thing balloon" data-note="If I could send you one thing through the distance, it would be a hug that lasts a little longer.">♡</button>
+        <button class="garden-thing firefly f1" data-note="You make ordinary days feel like they have tiny stars hidden in them.">✦</button>
+        <button class="garden-thing firefly f2" data-note="I hope you never forget how deeply you are cherished.">✧</button>
+        <button class="garden-thing gift" data-note="My favourite gift is still getting to know you, one day at a time.">🎁</button>
+        <button class="garden-thing cat" data-note="A tiny guardian of our garden. It says you deserve all the soft things.">ᓚᘏᗢ</button>
+      </div>
+      <div class="note-card glass" id="noteCard"><span class="close-note" id="closeNote">×</span><p class="eyebrow">A LITTLE NOTE FOR YOU</p><p id="noteText"></p></div>
+      <button class="primary garden-next" id="toCakeBtn">One more little surprise <span>→</span></button>
+    </section>
+
+    <section class="screen cake-screen" id="cakeScreen">
+      <div class="cake-intro">
+        <p class="eyebrow">MAKE A WISH, LOVE</p>
+        <h1>Here's to <em>us.</em></h1>
+        <p>Tap the cake to cut our first slice of 2027.</p>
+      </div>
+      <button class="cake-button" id="cakeButton" aria-label="Cut the cake">
+        <div class="cake-top"><span>2027</span><i>♡</i></div>
+        <div class="cake-body"><span class="icing"></span><span class="cake-candles">✦　✦　✦</span></div>
+        <div class="cake-plate"></div>
+      </button>
+      <p class="cake-caption" id="cakeCaption">A sweet year, with you in it.</p>
+      <button class="primary hidden" id="toPromisesBtn">Make a few wishes <span>→</span></button>
+    </section>
+
+    <section class="screen promise-screen" id="promiseScreen">
+      <div class="promise-wrap">
+        <p class="eyebrow">A FEW WORDS FOR THE YEAR AHEAD</p>
+        <h1>Let's leave room<br>for <em>beautiful things.</em></h1>
+        <p class="muted">Write a promise or wish in each little space. You can leave any blank.</p>
+        <form id="promiseForm">
+          <label for="selfPromise">A promise to yourself</label>
+          <textarea id="selfPromise" rows="2" placeholder="I promise myself..."></textarea>
+          <label for="usPromise">A promise to us</label>
+          <textarea id="usPromise" rows="2" placeholder="For our little world..."></textarea>
+          <label for="amitPromise">Something you want Amit to know</label>
+          <textarea id="amitPromise" rows="2" placeholder="One thing from my heart..."></textarea>
+          <button class="primary" type="submit">Keep these wishes safe <span>♡</span></button>
+          <p class="status" id="promiseStatus" role="status"></p>
+        </form>
+        <button class="text-button" id="toSorryBtn">And one last thing… <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="screen sorry-screen" id="sorryScreen">
+      <div class="sorry-wrap">
+        <p class="eyebrow">BEFORE YOU GO</p>
+        <h1>One thing I need<br>to say, <em>love.</em></h1>
+        <p class="apology" id="apologyText"></p>
+        <button class="primary" id="videoButton">A little message from me <span>▶</span></button>
+        <p class="muted small">The video will open here once it has been added.</p>
+        <p class="closing-line">No matter how far apart we are,<br>here's to another year of us. <span>♡</span></p>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
