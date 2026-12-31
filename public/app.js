@@ -32,15 +32,54 @@ $("loginForm").addEventListener("submit", async (e) => {
 
 $("revealBtn").addEventListener("click", () => showScreen("fireworksScreen"));
 $("launchBtn").addEventListener("click", () => {
-  const field=$("fireworkField");
-  for(let i=0;i<22;i++){
-    const b=document.createElement("i"); b.className="burst";
-    b.style.left=(10+Math.random()*80)+"%"; b.style.top=(12+Math.random()*55)+"%";
-    b.style.animationDelay=(Math.random()*.8)+"s"; field.appendChild(b);
-    setTimeout(()=>b.remove(),2400);
+  const field = $("fireworkField");
+  const launchButton = $("launchBtn");
+  const nextButton = $("toGardenBtn");
+  launchButton.disabled = true;
+  launchButton.classList.add("launching");
+
+  // Stagger several rockets, then bloom each into a layered gold/rose burst.
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bursts = reducedMotion ? 1 : 5;
+  for (let n = 0; n < bursts; n++) {
+    const x = 14 + Math.random() * 72;
+    const targetY = 17 + Math.random() * 39;
+    const rocket = document.createElement("i");
+    rocket.className = "rocket";
+    rocket.style.left = x + "%";
+    rocket.style.setProperty("--rise", (88 - targetY) + "vh");
+    rocket.style.animationDelay = (n * (reducedMotion ? 0 : 420)) + "ms";
+    field.appendChild(rocket);
+
+    const bloom = () => {
+      const palette = ["gold", "rose", "ivory"];
+      const colour = palette[n % palette.length];
+      const count = reducedMotion ? 12 : 34;
+      for (let i = 0; i < count; i++) {
+        const particle = document.createElement("i");
+        particle.className = "firework-particle " + colour;
+        particle.style.left = x + "%";
+        particle.style.top = targetY + "%";
+        particle.style.setProperty("--angle", (i * (360 / count) + (n * 11)) + "deg");
+        particle.style.setProperty("--distance", (reducedMotion ? 35 : 48 + Math.random() * 54) + "px");
+        particle.style.animationDelay = (Math.random() * 120) + "ms";
+        field.appendChild(particle);
+        setTimeout(() => particle.remove(), 1900);
+      }
+      rocket.remove();
+    };
+    if (reducedMotion) bloom();
+    else rocket.addEventListener("animationend", bloom, { once: true });
+    setTimeout(() => rocket.remove(), 2600 + n * 420);
   }
-  $("launchBtn").classList.add("hidden");
-  $("toGardenBtn").classList.remove("hidden");
+
+  $("newYearText").classList.remove("celebration-reveal");
+  void $("newYearText").offsetWidth;
+  $("newYearText").classList.add("celebration-reveal");
+  setTimeout(() => {
+    launchButton.classList.add("hidden");
+    nextButton.classList.remove("hidden");
+  }, reducedMotion ? 250 : 2900);
 });
 $("toGardenBtn").addEventListener("click",()=>showScreen("gardenScreen"));
 

@@ -1,36 +1,29 @@
-A LITTLE MORE US — VISUAL UPDATE
+A LITTLE MORE US — 2027
+STAGE 1 VISUAL UPDATE
 
-This package replaces the current four website files:
-- index.html
-- styles.css
-- app.js
-- README.txt
+This package is based on the supplied GitHub-ready project ZIP. It keeps the existing
+login/authentication flow, Supabase client settings, resolutions insert, screen IDs,
+navigation buttons, and interactions unchanged.
 
-WHAT THIS VERSION DOES
-- Keeps the existing Supabase email/password login.
-- Keeps the existing resolutions table insert.
-- Adds a more cinematic night-sky opening, CSS couple silhouette, animated stars,
-  firework burst interaction, interactive garden notes, cake interaction,
-  resolutions form, and typewriter apology.
-- Works as a mobile-first website.
+WHAT CHANGED
+- Added a cinematic night-sky couple illustration to the intro screen.
+- Added a subtle slow camera drift on the scene, with a reduced-motion fallback.
+- Kept the existing intro copy, reveal button, and screen navigation.
+- Added generated character turnaround art under public/assets for future scene work.
 
-IMPORTANT LIMITATIONS
-- This is a visual/interaction upgrade, not the final fully featured website.
-- The couple is a CSS silhouette, not the uploaded reference illustration.
-- No personal greeting audio, girlfriend voice recording/upload, or apology video
-  is connected yet.
-- Sound toggle is a placeholder; it does not play music.
-- The resolutions form saves to the existing Supabase table.
-- The website still requires internet access and the existing Supabase project.
+ASSETS
+- public/assets/night-sky-couple-scene.jpg — generated scene artwork.
+- public/assets/couple-character-turnaround.png — generated character reference sheet.
+The original personal photos are not included in the public website package.
 
 DEPLOYMENT
-1. Download and extract this ZIP on your phone.
-2. In Cloudflare, open the Worker named a-little-more-us-2027.
-3. Use the static asset upload / deploy-new-version flow and upload the four
-   extracted files (not the ZIP itself, if the uploader asks for individual files).
-4. Deploy the new version, then open the existing workers.dev URL and test login.
+Upload/commit the contents of this package to the existing GitHub repository:
+- Replace the repository's public/ folder with this package's public/ folder.
+- Keep wrangler.jsonc at the repository root.
+- Do not move public files to the repository root.
 
-Do not add private photos, recordings, videos, passwords, Supabase database
-passwords, or secret/service-role keys to the public GitHub repository.
-The publishable Supabase key in app.js is intended for browser use; keep RLS
-policies enabled.
+TESTING NOTE
+The source structure and JavaScript hooks were preserved and checked. This package has
+not been authenticated against your live Supabase account or deployed to Cloudflare here.
+After deployment, test login, reveal, fireworks, garden notes, cake, promise saving,
+and the final screen on your phone.
