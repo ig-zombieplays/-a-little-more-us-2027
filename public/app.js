@@ -4,7 +4,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wnVy-ooLhsDdH3Htp1FDjw_h-Vo-cNT
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const $ = (id) => document.getElementById(id);
-const screens = ["loginScreen","introScreen","fireworksScreen","gardenScreen","cakeScreen","promiseScreen","sorryScreen"];
+const screens = ["loginScreen","introScreen","fireworksScreen","voiceScreen","gardenScreen","cakeScreen","promiseScreen","sorryScreen"];
 function showScreen(id) {
   screens.forEach(s => $(s).classList.toggle("active", s === id));
   window.scrollTo({top:0,behavior:"smooth"});
@@ -81,7 +81,94 @@ $("launchBtn").addEventListener("click", () => {
     nextButton.classList.remove("hidden");
   }, reducedMotion ? 250 : 2900);
 });
-$("toGardenBtn").addEventListener("click",()=>showScreen("gardenScreen"));
+$("toGardenBtn").addEventListener("click",()=>showScreen("voiceScreen"));
+
+// Voice-wish capture: records locally in the browser. Secure upload/email is a separate
+// server-side integration and is deliberately not claimed until its storage/backend is configured.
+(() => {
+  const startBtn = $("recordStart"), stopBtn = $("recordStop"), retakeBtn = $("recordRetake");
+  const continueBtn = $("recordContinue"), playback = $("recordPlayback");
+  const timer = $("recordTimer"), status = $("recordStatus"), instruction = $("recordInstruction");
+  const orb = $("recordOrb");
+  let recorder = null, stream = null, chunks = [], blobUrl = null, startedAt = 0, timerId = null, recordingBlob = null, uploadedPath = null, uploadComplete = false, emailSent = false;
+  const fmt = (seconds) => `${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`;
+  const cleanupStream = () => { if(stream) stream.getTracks().forEach(t=>t.stop()); stream=null; };
+  const reset = () => {
+    if(blobUrl) URL.revokeObjectURL(blobUrl); blobUrl=null; recordingBlob=null; uploadedPath=null; uploadComplete=false; emailSent=false; chunks=[];
+    playback.pause(); playback.removeAttribute("src"); playback.classList.add("hidden");
+    timer.textContent="00:00"; status.textContent=""; startBtn.classList.remove("hidden");
+    stopBtn.classList.add("hidden"); retakeBtn.classList.add("hidden"); continueBtn.classList.add("hidden"); continueBtn.disabled = true;
+    instruction.textContent="Tap below to record your New Year wish. When you're finished, press Done.";
+    orb.classList.remove("recording");
+  };
+  startBtn.addEventListener("click", async () => {
+    if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      status.textContent="Audio recording isn't supported in this browser. Please try the latest Chrome on Android or a laptop."; return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      const mime = ["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t));
+      recorder = new MediaRecorder(stream, mime ? {mimeType:mime} : undefined);
+      chunks=[];
+      recorder.ondataavailable = e => { if(e.data?.size) chunks.push(e.data); };
+      recorder.onerror = () => { status.textContent="Something interrupted the recording. Please try again."; cleanupStream(); };
+      recorder.onstop = () => {
+        cleanupStream(); recordingBlob = new Blob(chunks,{type:recorder.mimeType || "audio/webm"});
+        if(!recordingBlob.size){status.textContent="No audio was captured. Please try again.";reset();return;}
+        blobUrl=URL.createObjectURL(recordingBlob); playback.src=blobUrl; playback.classList.remove("hidden");
+        instruction.textContent="Your wish is ready. Listen back, or record it again if you'd like.";
+        retakeBtn.classList.remove("hidden"); continueBtn.classList.remove("hidden");
+        status.textContent="Sending your wish privately… Please keep this page open.";
+        orb.classList.remove("recording");
+        deliverVoiceWish();
+      };
+      recorder.start(); startedAt=Date.now();
+      startBtn.classList.add("hidden"); stopBtn.classList.remove("hidden"); orb.classList.add("recording");
+      instruction.textContent="I'm listening, love… Tap Done when you've finished.";
+      timerId=setInterval(()=>timer.textContent=fmt(Math.floor((Date.now()-startedAt)/1000)),250);
+    } catch(err) {
+      status.textContent = err?.name === "NotAllowedError" ? "Microphone permission was denied. Allow microphone access in your browser settings, then try again." : "Couldn't access the microphone. Please check that it's connected and try again.";
+      cleanupStream();
+    }
+  });
+  stopBtn.addEventListener("click",()=>{
+    if(recorder && recorder.state!=="inactive") { clearInterval(timerId); stopBtn.classList.add("hidden"); recorder.stop(); }
+  });
+  async function deliverVoiceWish() {
+    continueBtn.disabled = true;
+    try {
+      const { data: { user } } = await db.auth.getUser();
+      if (!user) throw new Error("Please sign in again before sending your wish.");
+      const extension = recordingBlob.type.includes("mp4") ? "m4a" : recordingBlob.type.includes("ogg") ? "ogg" : recordingBlob.type.includes("mpeg") ? "mp3" : "webm";
+      if (!uploadComplete) {
+        uploadedPath = `${user.id}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+        const { error: uploadError } = await db.storage.from("voice-wishes").upload(uploadedPath, recordingBlob, {
+          contentType: recordingBlob.type || "audio/webm", upsert: false
+        });
+        if (uploadError) throw uploadError;
+        uploadComplete = true;
+      }
+      if (!emailSent) {
+        const { error: notifyError } = await db.functions.invoke("notify-voice-wish", { body: { path: uploadedPath } });
+        if (notifyError) throw notifyError;
+        emailSent = true;
+      }
+      status.textContent = "Your voice wish has been delivered privately. ♡";
+      continueBtn.textContent = "Continue to our garden →";
+      continueBtn.disabled = false;
+    } catch (err) {
+      console.error("Voice wish delivery failed", err);
+      status.textContent = "Your recording is saved on this device, but delivery needs another try. Please tap Send again.";
+      continueBtn.disabled = false;
+      continueBtn.textContent = "Send again ↻";
+    }
+  }
+  retakeBtn.addEventListener("click",reset);
+  continueBtn.addEventListener("click",()=>{
+    if (!emailSent) { deliverVoiceWish(); return; }
+    playback.pause(); showScreen("gardenScreen");
+  });
+})();
 
 document.querySelectorAll(".garden-thing").forEach(btn=>btn.addEventListener("click",()=>{
   $("noteText").textContent=btn.dataset.note;

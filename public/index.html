@@ -65,7 +65,27 @@
         <p>May this year be gentle with your heart<br>and generous with our little moments.</p>
       </div>
       <button class="launch-button" id="launchBtn"><span class="spark">✦</span> Light our sky</button>
-      <button class="next-button hidden" id="toGardenBtn">Come, there's more <span>→</span></button>
+      <button class="next-button hidden" id="toGardenBtn">Hear your wish too <span>→</span></button>
+    </section>
+
+    <section class="screen voice-screen" id="voiceScreen">
+      <div class="voice-card glass">
+        <p class="eyebrow">YOUR TURN, MY LOVE</p>
+        <h1>Wish Him <em>Too!!</em></h1>
+        <p class="muted">I sent my wish into the sky. Now I'd love to hear yours.</p>
+        <p class="voice-instruction" id="recordInstruction">Tap below to record your New Year wish. When you're finished, press Done.</p>
+        <div class="record-orb" id="recordOrb" aria-hidden="true">♡</div>
+        <p class="record-timer" id="recordTimer">00:00</p>
+        <div class="record-controls">
+          <button class="primary" id="recordStart" type="button">Start recording <span>●</span></button>
+          <button class="primary hidden" id="recordStop" type="button">Done <span>✓</span></button>
+          <button class="text-button hidden" id="recordRetake" type="button">Record again</button>
+        </div>
+        <audio id="recordPlayback" class="record-playback hidden" controls playsinline></audio>
+        <button class="primary hidden" id="recordContinue" type="button">Continue to our garden <span>→</span></button>
+        <p class="status" id="recordStatus" role="status" aria-live="polite"></p>
+        <p class="muted small">Your microphone is used only after you tap Start. Please allow microphone access when your browser asks.</p>
+      </div>
     </section>
 
     <section class="screen garden-screen" id="gardenScreen">
