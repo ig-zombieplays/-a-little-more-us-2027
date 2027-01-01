@@ -204,9 +204,13 @@ $("toSorryBtn").addEventListener("click",()=>{
 });
 const apology="I'm really sorry for being unavailable tonight. I know we are already so far apart, and I couldn't be there to wish you on a call or video call either because of this family trip.";
 function typeApology(){
-  const el=$("apologyText"); if(el.dataset.done)return;
-  el.dataset.done="1"; let i=0;
-  const timer=setInterval(()=>{el.textContent=apology.slice(0,++i);if(i>=apology.length)clearInterval(timer)},28);
+  const el=$("apologyText");
+  if(el.dataset.done)return;
+  el.dataset.done="1";
+  el.textContent=apology;
+  el.classList.remove("apology-reveal");
+  void el.offsetWidth;
+  el.classList.add("apology-reveal");
 }
 $("videoButton").addEventListener("click",()=>{
   alert("The personal video hasn't been added yet. Add your video file and connect it here before sharing the website.");
